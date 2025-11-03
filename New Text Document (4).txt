@@ -1,0 +1,21 @@
+class vehical :
+    def __init__(self,brand,name):
+        self.brand=brand;
+        self.name=name;
+    def move(self):
+        print("go go forward");
+class boat(vehical):
+    pass
+class car(vehical):
+    def move(self):
+        print("run run forward");
+class plane(vehical):
+    def move(self):
+        print("yes yes you nilay");
+
+x=boat("honda","blueberry");
+y=car("yamaha","f1r");
+z=plane("honda","boing");
+for i in (x,y,z):
+    print(i.brand);
+    print(i.name);

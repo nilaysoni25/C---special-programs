@@ -1,0 +1,6 @@
+from collections import Counter
+a = "hello my name is nilay";
+a = (a.split());
+b = Counter(a);
+b = min(b);
+print(b[0])

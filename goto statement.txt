@@ -1,0 +1,27 @@
+#include<stdio.h>
+void check(int n)
+{
+ if (n%2==0)
+ 
+     goto even ;
+ 
+ else 
+ 
+     goto odd;
+ 
+  even : 
+  printf("%d the n is even",n);
+  return ;
+  odd:
+  printf("%d the number is odd",n);
+}
+int main()
+{
+    printf("geto statement \n");
+    int n;
+    printf("enter the value of n");
+    scanf("%d",&n);
+    
+    check(n);
+    return 0;
+}

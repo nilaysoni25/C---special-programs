@@ -1,0 +1,30 @@
+#include<stdio.h>
+void toh(int n,char big,char aux,char end)
+{
+  if (n<=0)
+  {printf("illigal entry");}
+  else if (n==1)
+  {printf("move %c to %c",big,aux);}
+  
+  else {
+  toh(n-1,big,end,aux);
+  toh(1,big,aux,end);
+  toh(n-1,aux,big,end);
+  }
+
+}
+int main()
+{
+  printf("tower of haoi \n");
+
+  int n;
+  printf("enter the value of n ");
+  scanf("%d",&n);
+  char a,b,c;
+  printf("tower of hanoi %d\n disk",n); 
+   
+  toh(n,a,b,c);
+
+
+  return 0;
+}

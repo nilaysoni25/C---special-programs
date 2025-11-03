@@ -1,0 +1,60 @@
+create database practical;
+use practical;
+create table salesmen(snum int,sname varchar(20),city varchar(20),commision varchar(5));
+insert into salesmen values(1001,'Piyush','London','12%');
+insert into salesmen values(1002,'Sejal','Surat','12%');
+insert into salesmen values(1004,'Miti','London','12%');
+insert into salesmen values(1007,'Rajesh','Baroda','12%');
+insert into salesmen values(1003,'Anand','New Delhi','12%');
+select * from salesmen;
+
+create table customers(cnum int,cname varchar(20),city varchar(20),rating int , snum int);
+insert into customers values(2001,'Harsh','London',100,1001);
+insert into customers values(2001,'Gita','Rome',200,1003);
+insert into customers values(2001,'Lalit','Surat',200,1002);
+insert into customers values(2001,'Guni','Bombay',300,1002);
+insert into customers values(2001,'Chirag','London',100,1001);
+insert into customers values(2008,'Chinmay','Surat',300,1007);
+insert into customers values(2007,'Pratik','Rome',100,1004);
+
+select * from customers;
+
+create table orders(onum int,amount float , odate varchar(20) , cnum int , snum int);
+insert into orders values(3001,18.69,'10/03/97',2008,1007);
+insert into orders values(3003,767.19,'10/03/97',2001,1001);
+insert into orders values(3002,1900.10,'10/03/97',2007,1004);
+insert into orders values(3005,5160.45,'10/03/97',2003,1002);
+insert into orders values(3006,1098.16,'10/03/97',2008,1007);
+insert into orders values(3009,1713.23,'10/04/97',2002,1003);
+insert into orders values(3007,75.75,'10/04/97',2004,1002);
+insert into orders values(3008,4723.00,'10/05/97',2006,1001);
+insert into orders values(3010,1309.95,'10/06/97',2004,1002);
+insert into orders values(3011,9891.88,'10/06/97',2006,1001);
+select * from orders;
+
+SELECT onum, amount, odate FROM orders;
+SELECT * FROM customers WHERE snum = 1001;
+SELECT city, sname, snum, commision FROM salesmen ORDER BY city, sname, snum, commision;
+SELECT rating, cname FROM customers WHERE city = 'Surat';
+SELECT DISTINCT snum FROM orders;
+SELECT * FROM orders WHERE amount > 1000;
+SELECT sname, city FROM salesmen WHERE city = 'London' AND commision > '10%';
+SELECT * FROM customers WHERE cname LIKE 'C%';
+SELECT * FROM customers WHERE cname BETWEEN 'A%' AND 'G%';
+SELECT * FROM orders WHERE amount = 0 OR amount IS NULL;
+SELECT snum, MAX(amount) AS largest_order FROM orders WHERE snum IN (1002, 1007) GROUP BY snum;
+SELECT COUNT(*) FROM orders WHERE odate = '10/03/97';
+SELECT SUM(amount) AS total_amount FROM orders;
+SELECT AVG(amount) AS average_amount FROM orders;
+SELECT COUNT(DISTINCT snum) FROM orders;
+SELECT sname, commision FROM salesmen;
+SELECT onum, snum, amount * 0.12 AS commision_amount FROM orders;
+SELECT city, MAX(rating) AS highest_rating FROM customers GROUP BY city;
+SELECT * FROM customers ORDER BY rating DESC;
+SELECT odate, SUM(amount) AS total_amount FROM orders GROUP BY odate ORDER BY total_amount DESC;
+SELECT c.cname AS customer_name, s.sname AS salesman_name
+FROM customers c
+JOIN salesmen s ON c.snum = s.snum;
+SELECT c.cname AS customer_name, s.sname AS salesman_name, c.city
+FROM customers c
+JOIN salesmen s ON c.city = s.city;
